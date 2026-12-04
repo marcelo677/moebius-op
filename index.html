@@ -392,7 +392,7 @@ fueron el mismo amor.</p>
   var SLUG={'café':{mostaza:'mostaza-cafe',grafito:'grafito-cafe',negro:'negro-cafe'},'ojos cerrados':{mostaza:'mostaza-ojos',rosa:'rosa-ojos'},'tiempo':{pizarra:'pizarra-tiempo'},'imagino':{gris:'gris-imagino'}};
   function pdp(msg){var m=(msg||'').toLowerCase(); if(m.indexOf('gorra')<0)return null; for(var k in SLUG){if(m.indexOf(k)<0)continue; var cs=Object.keys(SLUG[k]); for(var j=0;j<cs.length;j++){if(m.indexOf(cs[j])>-1)return '/gorra/?v='+SLUG[k][cs[j]]} return '/gorra/?v='+SLUG[k][cs[0]]} return '/gorra/'}
   function link(msg){return pdp(msg)||wa(msg)}
-  function bindWa(root){(root||document).querySelectorAll('.wa').forEach(function(a){var u=link(a.getAttribute('data-msg')||'Hola Orlando'); a.href=u; if(u.indexOf('/gorra/')===0){a.removeAttribute('target');a.onclick=function(){if(window.gtag)gtag('event','select_content',{content_type:'product',item_id:u})}}else{a.target='_blank'}})}
+  function bindWa(root){(root||document).querySelectorAll('.wa').forEach(function(a){var u=link(a.getAttribute('data-msg')||'Hola Orlando'); a.href=u; if(u.indexOf('/gorra/')===0){a.removeAttribute('target')}else{a.target='_blank'}})}
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
 
@@ -616,5 +616,6 @@ fueron el mismo amor.</p>
 })();
 </script>
 
+<script src="/track.js" defer></script>
 </body>
 </html>
