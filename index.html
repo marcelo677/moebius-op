@@ -109,11 +109,12 @@ section{border-top:1px solid var(--line)}
 .cap{position:relative;background:var(--bg);display:flex;flex-direction:column;min-width:0}
 .cap .stage{position:relative;aspect-ratio:4/5;max-width:100%;overflow:hidden;cursor:pointer;border:0;padding:0;background:var(--panel);display:block;width:100%}
 .cap .stage svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s,transform .5s}
-.cap .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .35s,transform .6s}
-.cap.reveal .stage img{opacity:1;transform:none}
+.cap .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cap .stage:hover img{transform:scale(1.03)}
 .cap.reveal .stage svg{opacity:0;transform:scale(.96)}
 @media (hover:hover) and (pointer:fine){.cap .stage:hover img{opacity:1;transform:none}.cap .stage:hover svg{opacity:0;transform:scale(.96)}}
-.cap .idx{position:absolute;left:12px;top:11px;z-index:2;font-size:12px;letter-spacing:.16em;color:var(--mid);pointer-events:none}
+.cap .stage::after{content:"";position:absolute;inset:0 0 auto 0;height:70px;background:linear-gradient(rgba(0,0,0,.55),transparent);pointer-events:none}
+.cap .idx{position:absolute;left:12px;top:11px;z-index:2;font-size:12px;letter-spacing:.16em;color:#D8D2C4;pointer-events:none}
 .cap .hint{position:absolute;left:10px;bottom:auto;z-index:2;font-size:9.5px;letter-spacing:.14em;color:var(--dim);pointer-events:none}
 .cap .full{position:absolute;right:4px;top:2px;z-index:3;width:42px;height:42px;background:transparent;border:0;color:var(--mid);font-family:var(--mono);font-size:16px;cursor:pointer}
 .cap .meta{padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);flex:1}
@@ -123,7 +124,7 @@ section{border-top:1px solid var(--line)}
 .cap .ask{margin-top:auto;padding-top:6px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--bone);min-height:44px;display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line)}
 .cap .ask:hover{color:#fff}
 .cap.wide{grid-column:1 / -1}
-.cap.wide .stage{aspect-ratio:16/11}
+.cap.wide .stage{aspect-ratio:4/5}
 .legend{margin-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.14em;color:var(--dim)}
 
 /* session strip */
@@ -277,7 +278,7 @@ ella le entrega su néctar.</p>
 
 <section id="gorras">
   <div class="wrap sec">
-    <div class="sec-head"><span class="lbl"><b>[001]</b> Gorras</span><span class="lbl" id="capHint">Toca: el dibujo</span></div>
+    <div class="sec-head"><span class="lbl"><b>[001]</b> Gorras</span><span class="lbl" id="capHint">Toca para ver en grande</span></div>
     <div class="caps" id="caps"></div>
     <div class="legend"><span>Bordado frontal 100 × 14 mm</span><span>Símbolo atrás 13 × 15 mm</span><span>Talla única · ajustable</span></div>
   </div>
@@ -462,7 +463,7 @@ fueron el mismo amor.</p>
   var grid=document.getElementById('caps');
   CAPS.forEach(function(c,k){
     var el=document.createElement('article'); el.className='cap'+(k===CAPS.length-1&&CAPS.length%2?' wide':'');
-    el.innerHTML='<button class="stage" type="button" aria-label="Ver la gorra '+esc(c.name)+' puesta">'+capSVG(c,k)+'<img src="'+c.photo+'" alt="Gorra '+esc(c.name)+' de moebius OP" decoding="async"></button>'+
+    el.innerHTML='<button class="stage" type="button" aria-label="Ver la gorra '+esc(c.name)+' en grande"><img src="'+c.photo+'" alt="Gorra '+esc(c.name)+' de moebius OP" decoding="async"></button>'+
       '<span class="idx">['+String(k+1).padStart(2,'0')+'] '+esc(c.ph.toUpperCase())+'</span>'+
       '<button class="full" type="button" aria-label="Ver a pantalla completa">⤢</button>'+
       '<div class="meta"><div class="nm">'+esc(c.name)+' · '+esc(c.id.charAt(0)+c.id.slice(1).toLowerCase())+'</div><div class="vs">«'+esc(c.lines.join(' '))+'»</div><div class="sp">'+c.sku+'</div>'+
@@ -470,12 +471,12 @@ fueron el mismo amor.</p>
     var vs=el.querySelector('.vs'), stage=el.querySelector('.stage'), verse='«'+c.lines.join(' ')+'»', typed=false;
     function typeVerse(){if(!typed){typed=true; typeInto(vs,verse,{speed:30,keepCaret:false})}}
     stage.addEventListener('mouseenter',typeVerse);
-    stage.addEventListener('click',function(){ if(canHover){openLb(k)} else {el.classList.toggle('reveal'); typeVerse()} });
+    stage.addEventListener('click',function(){ openLb(k); typeVerse() });
     el.querySelector('.full').addEventListener('click',function(){openLb(k)});
-    if(!canHover)el.classList.add('reveal');
+    if(!canHover)typeVerse();
     grid.appendChild(el);
   });
-  if(canHover){document.getElementById('capHint').textContent='Pasa el cursor: la foto'}
+  
   bindWa();
 
   // session strip
