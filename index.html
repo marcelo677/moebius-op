@@ -227,6 +227,14 @@ section{border-top:1px solid var(--line)}
 .hero img.bg{left:auto;right:0;width:min(56%,860px);object-position:50% 40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
 .hero::after{background:linear-gradient(90deg,#0A0A09 0%,#0A0A09 40%,rgba(10,10,9,.2) 62%,rgba(10,10,9,0) 80%),linear-gradient(180deg,rgba(10,10,9,.5) 0%,rgba(10,10,9,0) 18%,rgba(10,10,9,0) 70%,rgba(10,10,9,.85) 100%)}
 }
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.mod{position:relative;display:block;background:var(--bg);text-decoration:none;color:var(--bone);overflow:hidden}
+.mod{aspect-ratio:4/5}
+.mod img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none;object-fit:cover;transition:transform .6s}
+.mod:hover img{transform:scale(1.03)}
+.mod::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
+.mod span{position:absolute;z-index:1;left:12px;right:12px;bottom:10px;color:#F2EEE6;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@media(max-width:700px){.mods{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -249,18 +257,25 @@ section{border-top:1px solid var(--line)}
   </div>
 </header>
 
-<section id="navidad" class="navidad">
+<section id="gorras">
   <div class="wrap sec">
-    <div class="sec-head"><span class="lbl"><b>[✳]</b> Navidad 2026</span><span class="lbl">Hasta el 24.12</span></div>
-    <p class="nav-big">Este año,<br>regala un verso.</p>
-    <div class="nav-grid">
-      <div><b>$350</b><span>con envío gratis en CDMX</span></div>
-      <div><b>18 dic</b><span>último día para pedir con envío y que llegue antes del 24</span></div>
-      <div><b>23 dic</b><span>último día para recoger en el estudio, Roma Norte</span></div>
-    </div>
-    <a class="btn" href="/gorra/">Elegir verso →</a>
+    <div class="sec-head"><span class="lbl"><b>[001]</b> Gorras</span><span class="lbl" id="capHint">Toca para ver en grande</span></div>
+    <div class="caps" id="caps"></div>
+    <div class="legend"><span>Bordado frontal 100 × 14 mm</span><span>Símbolo atrás 13 × 15 mm</span><span>Talla única · ajustable</span></div>
   </div>
 </section>
+
+<section id="modelos">
+  <div class="wrap sec">
+    <div class="sec-head"><span class="lbl"><b>[001·b]</b> Puesta</span><span class="lbl">Colección 01</span></div>
+    <div class="mods">
+      <a class="mod" href="/gorra/?v=rojo-tiempo"><img src="img/pr/rojo-tiempo-4.jpg" alt="Hombre con la gorra roja «El tiempo está herido»" loading="lazy" width="1080" height="1350"><span>«El tiempo está herido» · Rojo</span></a>
+      <a class="mod" href="/gorra/?v=khaki-ojos"><img src="img/pr/khaki-ojos-4.jpg" alt="Mujer con la gorra khaki «Miré con los ojos cerrados para encontrarte»" loading="lazy" width="1080" height="1350"><span>«Ojos cerrados» · Khaki</span></a>
+      <a class="mod" href="/gorra/?v=khaki-ojos"><img src="img/pr/khaki-ojos-escena.jpg" alt="Mujer de espaldas con la gorra khaki al aire libre" loading="lazy" width="1080" height="1350"><span>moebius OP · en la calle</span></a>
+    </div>
+  </div>
+</section>
+
 
 <section class="pause colibri" id="colibri">
   <div class="wrap">
@@ -280,13 +295,6 @@ ella le entrega su néctar.</p>
 </section>
 
 
-<section id="gorras">
-  <div class="wrap sec">
-    <div class="sec-head"><span class="lbl"><b>[001]</b> Gorras</span><span class="lbl" id="capHint">Toca para ver en grande</span></div>
-    <div class="caps" id="caps"></div>
-    <div class="legend"><span>Bordado frontal 100 × 14 mm</span><span>Símbolo atrás 13 × 15 mm</span><span>Talla única · ajustable</span></div>
-  </div>
-</section>
 
 <section id="sesion">
   <div class="wrap sec" style="padding-bottom:24px">
