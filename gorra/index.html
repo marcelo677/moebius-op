@@ -184,7 +184,7 @@ var UTM=(function(){var k=['utm_source','utm_medium','utm_campaign','utm_content
  try{o=JSON.parse(localStorage.getItem('mop_utm')||'{}')}catch(e){}
  if(k.some(function(x){return q.get(x)})){o={};k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});try{localStorage.setItem('mop_utm',JSON.stringify(o))}catch(e){}}
  return o})();
-function cartQS(){var p=new URLSearchParams();Object.keys(UTM).forEach(function(k){if(k!=='fbclid'){p.set(k,UTM[k]);p.set('attributes['+k+']',UTM[k])}});var s=p.toString();return s?'?'+s:''}
+function cartQS(){var p=new URLSearchParams();p.set('locale','es');Object.keys(UTM).forEach(function(k){if(k!=='fbclid'){p.set(k,UTM[k]);p.set('attributes['+k+']',UTM[k])}});var s=p.toString();return s?'?'+s:''}
 var POEMS={
  cafe:{name:'Un café',lines:['Un café y sus ojos','fueron el mismo amor.']},
  ojos:{name:'Ojos cerrados',lines:['Miré con los ojos cerrados','para encontrarte.']},
