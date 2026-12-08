@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J6SEQEQ1ZD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-J6SEQEQ1ZD');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-J6SEQEQ1ZD',{linker:{domains:['moebiusop.com','upfrg1-tt.myshopify.com']}});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gorra bordada con un verso · $350 MXN · moebius OP</title>
 <meta name="description" content="Gorras bordadas con versos de O. Planchart. Piezas únicas hechas en Roma Norte, CDMX. Elige tu verso y tu color. $350 MXN.">
@@ -180,6 +180,11 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:12px;color:
 <script>
 (function(){
 var SHOP='https://upfrg1-tt.myshopify.com/cart/', PHONE='525568888698';
+var UTM=(function(){var k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'],q=new URLSearchParams(location.search),o={};
+ try{o=JSON.parse(localStorage.getItem('mop_utm')||'{}')}catch(e){}
+ if(k.some(function(x){return q.get(x)})){o={};k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});try{localStorage.setItem('mop_utm',JSON.stringify(o))}catch(e){}}
+ return o})();
+function cartQS(){var p=new URLSearchParams();Object.keys(UTM).forEach(function(k){if(k!=='fbclid'){p.set(k,UTM[k]);p.set('attributes['+k+']',UTM[k])}});var s=p.toString();return s?'?'+s:''}
 var POEMS={
  cafe:{name:'Un café',lines:['Un café y sus ojos','fueron el mismo amor.']},
  ojos:{name:'Ojos cerrados',lines:['Miré con los ojos cerrados','para encontrarte.']},
@@ -214,7 +219,7 @@ function render(push){
  $('thumbs').innerHTML=cur.img.map(function(f,i){return '<button type="button" aria-label="Ver foto '+(i+1)+'" aria-current="'+(i===0)+'" data-i="'+i+'"><img src="../img/'+f+'" alt="" loading="lazy" width="240" height="300"></button>'}).join('');
  $('poems').innerHTML=Object.keys(POEMS).map(function(k){return '<button type="button" data-p="'+k+'" aria-pressed="'+(k===cur.p)+'">«'+POEMS[k].name+'»<i>'+POEMS[k].lines[0]+'</i></button>'}).join('');
  $('sw').innerHTML=V.filter(function(v){return v.p===cur.p}).map(function(v){return '<button type="button" data-s="'+v.s+'" aria-label="'+v.c+'" aria-pressed="'+(v===cur)+'" style="background:'+v.hex+'"></button>'}).join('');
- var url=SHOP+cur.id+':1';
+ var url=SHOP+cur.id+':1'+cartQS();
  $('buy').href=url;$('buy2').href=url;$('wa').href=wa(cur);
  $('barName').textContent='«'+P.name+'» · '+cur.c;
  $('more').innerHTML=V.filter(function(v){return v.p!==cur.p}).slice(0,4).map(function(v){return '<button class="card" type="button" data-s="'+v.s+'"><img src="../img/'+v.img[0]+'" alt="Gorra '+v.c.toLowerCase()+' «'+POEMS[v.p].name+'»" loading="lazy" width="960" height="1200"><p>«'+POEMS[v.p].name+'» · '+v.c+'</p><i>$350 MXN</i></button>'}).join('');

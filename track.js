@@ -1,3 +1,5 @@
+(function(){try{var k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'],q=new URLSearchParams(location.search),o={};
+ if(k.some(function(x){return q.get(x)})){k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});localStorage.setItem('mop_utm',JSON.stringify(o))}}catch(e){}})();
 /* moebius OP · etiquetado GA4 (G-J6SEQEQ1ZD)
    Eventos: view_section, scroll_depth, time_on_page, cta_click, generate_lead,
    click_social, gallery_open/close, video_start/complete, details_open, view_image.
