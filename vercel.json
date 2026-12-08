@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/shop", "destination": "https://upfrg1-tt.myshopify.com/", "permanent": false },
+    { "source": "/shop/:path*", "destination": "https://upfrg1-tt.myshopify.com/:path*", "permanent": false }
+  ]
+}
