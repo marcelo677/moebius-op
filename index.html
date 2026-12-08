@@ -419,7 +419,7 @@ fueron el mismo amor.</p>
   var PHONE='525568888698';
   function wa(msg){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg)}
   // Shopify checkout: cada gorra y color va directo al carrito con esa variante
-  var SHOP='https://upfrg1-tt.myshopify.com/cart/';
+  var SHOP='https://shop.moebiusop.com/cart/';
   var PROD=[{k:'café',v:{mostaza:'68057169068168',grafito:'68057169100936',negro:'68057169133704'}},{k:'ojos cerrados',v:{mostaza:'68057169166472',rosa:'68057169199240'}},{k:'tiempo',v:{pizarra:'68057169363080'}},{k:'imagino',v:{gris:'68057169395848'}}];
   function buy(msg){var m=(msg||'').toLowerCase(); for(var i=0;i<PROD.length;i++){var p=PROD[i]; if(m.indexOf(p.k)<0)continue; var ks=Object.keys(p.v); for(var j=0;j<ks.length;j++){if(m.indexOf(ks[j])>-1)return SHOP+p.v[ks[j]]+':1?locale=es'} return SHOP+p.v[ks[0]]+':1?locale=es'} return null}
   // Toda intención de compra va a la página de producto (/gorra), con la variante preseleccionada

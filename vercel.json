@@ -1,6 +1,6 @@
 {
   "redirects": [
-    { "source": "/shop", "destination": "https://upfrg1-tt.myshopify.com/", "permanent": false },
-    { "source": "/shop/:path*", "destination": "https://upfrg1-tt.myshopify.com/:path*", "permanent": false }
+    { "source": "/shop", "destination": "https://shop.moebiusop.com/", "permanent": false },
+    { "source": "/shop/:path*", "destination": "https://shop.moebiusop.com/:path*", "permanent": false }
   ]
 }
