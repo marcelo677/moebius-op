@@ -75,6 +75,7 @@ h1{font-size:30px;line-height:1.15;font-weight:700;margin:10px 0 6px}
 .btn.ghost:hover{background:var(--ink);color:var(--bone)}
 .trust{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--mid)}
 .trust div::before{content:"— ";color:var(--ink)}
+.hoy{margin-top:14px;font-size:13px;padding:10px 12px;background:var(--paper);border-left:2px solid var(--must)}.hoy b{font-weight:700}
 .unico{margin-top:18px;font-size:12px;color:var(--mid)}
 .unico b{color:var(--ink)}
 /* details */
@@ -89,7 +90,10 @@ details p{padding:0 0 18px;color:var(--mid);font-size:14px}
 .story .wrap{max-width:760px}
 .story h2{font-size:26px;line-height:1.3;font-weight:400;font-style:italic;margin:16px 0 22px}
 .story p{color:#B9B2A4;max-width:58ch}
-.story img{margin-top:32px;width:100%;max-width:460px;height:auto;aspect-ratio:4/5;object-fit:cover}
+.story img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.who{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:32px}
+@media(min-width:700px){.who{grid-template-columns:repeat(4,1fr)}}
+.who figcaption{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8C8679;margin-top:6px}
 /* more */
 .more{padding-block:64px}
 .more h3{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;margin-bottom:20px}
@@ -142,10 +146,11 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:12px;color:
       <a class="btn" id="buy" href="#" rel="nofollow">Comprar · $350 <span aria-hidden="true">→</span></a>
       <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
     </div>
+    <p class="hoy"><b>Pídela hoy, llega hoy</b> en CDMX · o recógela en Tabasco 130, Roma Norte.</p>
     <p class="unico">Diseñada en Roma Norte, CDMX. <b>Piezas únicas</b>: cuando se acaban, se acaban.</p>
 
     <div class="trust">
-      <div>Verso bordado</div><div>$350 todo incluido · envío gratis</div>
+      <div>Verso bordado a mano</div><div>$350 todo incluido · envío gratis</div>
       <div>Recoge gratis en Roma Norte</div><div>Pago seguro con Shopify</div>
     </div>
 
@@ -163,7 +168,13 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:12px;color:
     <p class="lbl" style="color:#8C8679">El poeta</p>
     <h2>«Poesía que se lleva puesta.»</h2>
     <p>Orlando Planchart escribe versos breves. En moebius OP cada verso se borda sobre una gorra y sale a caminar contigo por la ciudad. No es un estampado: es hilo.</p>
-    <img src="../img/candid_c1.jpg" alt="Mujer con la gorra rosa de moebius OP leyendo en una calle de la Roma Norte" loading="lazy" width="864" height="1080">
+    <p class="lbl" style="color:#8C8679;margin-top:40px">Ya la llevan puesta</p>
+    <div class="who">
+      <figure><img src="../img/candid_c4.jpg" alt="El poeta con la gorra mostaza «Ojos cerrados»" loading="lazy" width="864" height="1080"><figcaption>«Ojos cerrados» · mostaza</figcaption></figure>
+      <figure><img src="../img/candid_c1.jpg" alt="Mujer con la gorra rosa «Ojos cerrados» leyendo en la Roma Norte" loading="lazy" width="864" height="1080"><figcaption>«Ojos cerrados» · rosa</figcaption></figure>
+      <figure><img src="../img/ig/grid02_6_p_banca.jpg" alt="Hombre en una banca de la Roma con la gorra «Un café»" loading="lazy" width="1080" height="1350"><figcaption>«Un café»</figcaption></figure>
+      <figure><img src="../img/candid_c6.jpg" alt="El poeta con la gorra negra «Un café» y su taza" loading="lazy" width="864" height="1080"><figcaption>«Un café» · negro</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -195,19 +206,19 @@ var POEMS={
  imagino:{name:'Te imagino',lines:['Te imagino,','escribo,','existes…']}
 };
 var V=[
- {s:'mostaza-cafe',p:'cafe',c:'Mostaza',hex:'#A8803F',id:'68057169068168',sku:'OPM-GOR-CAFE-MO',img:['pr/mostaza-cafe-1.jpg','pr/mostaza-cafe-2.jpg','pr/mostaza-cafe-3.jpg','pr/mostaza-cafe-s1.jpg','pr/mostaza-cafe-s2.jpg']},
- {s:'negro-cafe',p:'cafe',c:'Negro',hex:'#151514',id:'68057169133704',sku:'OPM-GOR-CAFE-NE',img:['r_negro_cafe.jpg','s8.jpg','pr/negro-cafe-b1.jpg','pr/negro-cafe-b2.jpg','pr/negro-cafe-s3.jpg','candid_c6.jpg']},
- {s:'grafito-cafe',p:'cafe',c:'Grafito',hex:'#454542',id:'68057169100936',sku:'OPM-GOR-CAFE-GR',img:['r_grafito_cafe.jpg']},
- {s:'khaki-ojos',p:'ojos',c:'Khaki',hex:'#A79C84',id:'68196833788040',sku:'OPM-GOR-OJOS-KH',img:['pr/khaki-ojos-1.jpg','pr/khaki-ojos-2.jpg','pr/khaki-ojos-3.jpg','pr/khaki-ojos-s1.jpg','pr/khaki-ojos-s2.jpg','pr/khaki-ojos-4.jpg']},
- {s:'grafito-ojos',p:'ojos',c:'Grafito',hex:'#3E3D3A',id:'68196833820808',sku:'OPM-GOR-OJOS-GR',img:['pr/grafito-ojos-1.jpg','pr/grafito-ojos-2.jpg','pr/grafito-ojos-b1.jpg','pr/grafito-ojos-s2.jpg']},
- {s:'mostaza-ojos',p:'ojos',c:'Mostaza',hex:'#B58A3A',id:'68057169166472',sku:'OPM-GOR-OJOS-MO',img:['r_mostaza_ojos.jpg','candid_c4.jpg','candid_c5.jpg','candid_c3.jpg']},
- {s:'rosa-ojos',p:'ojos',c:'Rosa',hex:'#C8485E',id:'68057169199240',sku:'OPM-GOR-OJOS-RO',img:['candid_c1.jpg','f_espalda.jpg','f_pila.jpg']},
- {s:'rojo-tiempo',p:'tiempo',c:'Rojo',hex:'#B5384A',id:'68196833853576',sku:'OPM-GOR-TIEM-RO',img:['pr/rojo-tiempo-4.jpg','pr/rojo-tiempo-1.jpg','pr/rojo-tiempo-2.jpg','pr/rojo-tiempo-3.jpg','pr/rojo-tiempo-s1.jpg']},
+ {s:'mostaza-cafe',p:'cafe',c:'Mostaza',hex:'#A8803F',id:'68057169068168',sku:'OPM-GOR-CAFE-MO',img:['pr/mostaza-cafe-1.jpg','pr/mostaza-cafe-2.jpg','pr/mostaza-cafe-3.jpg']},
+ {s:'negro-cafe',p:'cafe',c:'Negro',hex:'#151514',id:'68057169133704',sku:'OPM-GOR-CAFE-NE',img:['candid_c6.jpg']},
+ {s:'grafito-cafe',p:'cafe',c:'Grafito',hex:'#454542',id:'68057169100936',sku:'OPM-GOR-CAFE-GR',img:['ig/grid02_6_p_banca.jpg']},
+ {s:'khaki-ojos',p:'ojos',c:'Khaki',hex:'#A79C84',id:'68196833788040',sku:'OPM-GOR-OJOS-KH',img:['pr/khaki-ojos-1.jpg','pr/khaki-ojos-2.jpg','pr/khaki-ojos-3.jpg']},
+ {s:'grafito-ojos',p:'ojos',c:'Grafito',hex:'#3E3D3A',id:'68196833820808',sku:'OPM-GOR-OJOS-GR',img:['pr/grafito-ojos-1.jpg','pr/grafito-ojos-2.jpg']},
+ {s:'mostaza-ojos',p:'ojos',c:'Mostaza',hex:'#B58A3A',id:'68057169166472',sku:'OPM-GOR-OJOS-MO',img:['candid_c4.jpg','candid_c5.jpg','candid_c3.jpg']},
+ {s:'rosa-ojos',p:'ojos',c:'Rosa',hex:'#C8485E',id:'68057169199240',sku:'OPM-GOR-OJOS-RO',img:['candid_c1.jpg','f_espalda.jpg']},
+ {s:'rojo-tiempo',p:'tiempo',c:'Rojo',hex:'#B5384A',id:'68196833853576',sku:'OPM-GOR-TIEM-RO',img:['pr/rojo-tiempo-1.jpg','pr/rojo-tiempo-2.jpg','pr/rojo-tiempo-3.jpg']},
  {s:'pizarra-tiempo',p:'tiempo',c:'Pizarra',hex:'#353A38',id:'68057169363080',sku:'OPM-GOR-TIEM-PI',img:['r_pizarra_tiempo.jpg']},
- {s:'gris-imagino',p:'imagino',c:'Gris',hex:'#5A5A57',id:'68057169395848',sku:'OPM-GOR-IMAG-GR',img:['pr/gris-imagino-1.jpg','pr/gris-imagino-2.jpg','pr/gris-imagino-3.jpg','pr/gris-imagino-b1.jpg','pr/gris-imagino-b2.jpg','pr/gris-imagino-b3.jpg']}
+ {s:'gris-imagino',p:'imagino',c:'Gris',hex:'#5A5A57',id:'68057169395848',sku:'OPM-GOR-IMAG-GR',img:['pr/gris-imagino-1.jpg','pr/gris-imagino-2.jpg','pr/gris-imagino-3.jpg']}
 ];
 var $=function(id){return document.getElementById(id)};
-var cur=V[0], qs=new URLSearchParams(location.search).get('v');
+var cur=V.filter(function(v){return v.s==='gris-imagino'})[0]||V[0], qs=new URLSearchParams(location.search).get('v');
 V.forEach(function(v){if(v.s===qs)cur=v});
 function item(v){return {item_id:v.sku,item_name:'Gorra «'+POEMS[v.p].name+'»',item_brand:'moebius OP',item_variant:v.c,price:350,quantity:1}}
 function ga(ev,v,extra){if(window.gtag)gtag('event',ev,Object.assign({currency:'MXN',value:350,items:[item(v)]},extra||{}));if(window.fbq){var M={view_item:'ViewContent',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',generate_lead:'Contact'};if(M[ev])fbq('track',M[ev],{content_ids:[String(v.id)],content_type:'product',content_name:'Gorra '+v.c,value:350,currency:'MXN'})}}
