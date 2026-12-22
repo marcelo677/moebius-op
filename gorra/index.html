@@ -91,9 +91,15 @@ details p{padding:0 0 18px;color:var(--mid);font-size:14px}
 .story h2{font-size:26px;line-height:1.3;font-weight:400;font-style:italic;margin:16px 0 22px}
 .story p{color:#B9B2A4;max-width:58ch}
 .story img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.who{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:32px}
-@media(min-width:700px){.who{grid-template-columns:repeat(4,1fr)}}
-.who figcaption{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8C8679;margin-top:6px}
+.fans{background:#141414;color:#ECE4D8;padding:64px 0 72px}
+.fans h2{font-size:clamp(28px,6vw,56px);font-style:italic;font-weight:400;line-height:1.05;margin:10px 0 8px}
+.fans .sub{font-size:13px;color:#8C8679;margin-bottom:28px}
+.wall{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(min-width:700px){.wall{grid-template-columns:repeat(4,1fr);gap:8px}}
+.wall figure{margin:0}
+.wall img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;filter:grayscale(.15);transition:filter .3s}
+.wall img:hover{filter:none}
+
 /* more */
 .more{padding-block:64px}
 .more h3{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;margin-bottom:20px}
@@ -168,13 +174,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:12px;color:
     <p class="lbl" style="color:#8C8679">El poeta</p>
     <h2>«Poesía que se lleva puesta.»</h2>
     <p>Orlando Planchart escribe versos breves. En moebius OP cada verso se borda sobre una gorra y sale a caminar contigo por la ciudad. No es un estampado: es hilo.</p>
-    <p class="lbl" style="color:#8C8679;margin-top:40px">Ya la llevan puesta</p>
-    <div class="who">
-      <figure><img src="../img/real/chica-rosa-ojos-lee.jpg" alt="Mujer leyendo en la Roma Norte con la gorra rosa «Ojos cerrados»" loading="lazy" width="1080" height="1350"><figcaption>«Ojos cerrados» · rosa</figcaption></figure>
-      <figure><img src="../img/real/chica-mostaza-ojos.jpg" alt="Mujer con la gorra mostaza «Ojos cerrados», vista de espalda" loading="lazy" width="1080" height="1350"><figcaption>«Ojos cerrados» · mostaza</figcaption></figure>
-      <figure><img src="../img/real/chica-negro-cafe.jpg" alt="Mujer al teléfono con la gorra negra «Un café»" loading="lazy" width="1080" height="1350"><figcaption>«Un café» · negro</figcaption></figure>
-      <figure><img src="../img/real/chica-rosa-espalda.jpg" alt="Mujer con la gorra rosa, logo moebius bordado atrás" loading="lazy" width="1080" height="1350"><figcaption>«Ojos cerrados» · rosa</figcaption></figure>
-    </div>
+    
   </div>
 </section>
 
@@ -183,6 +183,28 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:12px;color:
   <div class="grid" id="more"></div>
 </section>
 </main>
+
+<section class="fans" aria-label="Ya la llevan puesta">
+  <div class="wrap">
+    <p class="lbl" style="color:#8C8679">Muro de fans</p>
+    <h2>Ya la llevan puesta.</h2>
+    <p class="sub">Gente real, en la calle, con su verso. Etiqueta <a href="https://instagram.com/moebiusopm" target="_blank" rel="noopener" style="color:#ECE4D8">@moebiusopm</a> y sales aquí.</p>
+    <div class="wall">
+      <figure><img src="../img/fans/fan-chica-lee.jpg" alt="Mujer con gorra moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-orlando-mostaza.jpg" alt="Orlando Planchart con su gorra moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-fleece-rosa.jpg" alt="Mujer con gorra rosa moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-chica-negro.jpg" alt="Mujer con gorra moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-banca.jpg" alt="Hombre en una banca con gorra moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-orlando-taza.jpg" alt="Orlando Planchart con su gorra moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-libros-khaki.jpg" alt="Mujer con gorra khaki moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-chica-espalda.jpg" alt="Mujer con gorra moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-orlando-rojo.jpg" alt="Orlando Planchart con su gorra moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-silla.jpg" alt="Hombre sentado en la calle con gorra rosa moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-chica-mostaza.jpg" alt="Mujer con gorra moebius OP" loading="lazy" width="800" height="1000"></figure>
+      <figure><img src="../img/fans/fan-orlando-perfil.jpg" alt="Orlando Planchart con su gorra moebius OP" loading="lazy" width="800" height="1000"></figure>
+    </div>
+  </div>
+</section>
 
 <footer class="wrap">moebius OP · Roma Norte, CDMX · <a href="https://instagram.com/moebiusopm" target="_blank" rel="noopener">@moebiusopm</a></footer>
 
@@ -206,16 +228,16 @@ var POEMS={
  imagino:{name:'Te imagino',lines:['Te imagino,','escribo,','existes…']}
 };
 var V=[
- {s:'mostaza-cafe',p:'cafe',c:'Mostaza',hex:'#A8803F',id:'68057169068168',sku:'OPM-GOR-CAFE-MO',img:['pr/mostaza-cafe-1.jpg','real/mostaza-cafe-m4.jpg','pr/mostaza-cafe-2.jpg','real/mostaza-cafe-m2.jpg','pr/mostaza-cafe-3.jpg','real/mostaza-cafe-m1.jpg','real/mostaza-cafe-m3.jpg']},
- {s:'negro-cafe',p:'cafe',c:'Negro',hex:'#151514',id:'68057169133704',sku:'OPM-GOR-CAFE-NE',img:['real/chica-negro-cafe.jpg']},
+ {s:'mostaza-cafe',p:'cafe',c:'Mostaza',hex:'#A8803F',id:'68057169068168',sku:'OPM-GOR-CAFE-MO',img:['pr/mostaza-cafe-1.jpg','pr/mostaza-cafe-2.jpg','pr/mostaza-cafe-3.jpg','pr/mostaza-cafe-b1.jpg','pr/mostaza-cafe-s1.jpg','pr/mostaza-cafe-s2.jpg']},
+ {s:'negro-cafe',p:'cafe',c:'Negro',hex:'#151514',id:'68057169133704',sku:'OPM-GOR-CAFE-NE',img:['pr/negro-cafe-b1.jpg','pr/negro-cafe-b2.jpg','pr/negro-cafe-s3.jpg']},
  {s:'grafito-cafe',p:'cafe',c:'Grafito',hex:'#454542',id:'68057169100936',sku:'OPM-GOR-CAFE-GR',img:['r_grafito_cafe.jpg']},
- {s:'khaki-ojos',p:'ojos',c:'Khaki',hex:'#A79C84',id:'68196833788040',sku:'OPM-GOR-OJOS-KH',img:['pr/khaki-ojos-1.jpg','real/khaki-ojos-m1.jpg','pr/khaki-ojos-2.jpg','real/khaki-ojos-m3.jpg','pr/khaki-ojos-3.jpg','real/khaki-ojos-m2.jpg','real/khaki-ojos-m4.jpg','real/khaki-ojos-m5.jpg']},
- {s:'grafito-ojos',p:'ojos',c:'Grafito',hex:'#3E3D3A',id:'68196833820808',sku:'OPM-GOR-OJOS-GR',img:['pr/grafito-ojos-1.jpg','real/grafito-ojos-m1.jpg','pr/grafito-ojos-2.jpg','real/grafito-ojos-m2.jpg','real/grafito-ojos-m3.jpg']},
- {s:'mostaza-ojos',p:'ojos',c:'Mostaza',hex:'#B58A3A',id:'68057169166472',sku:'OPM-GOR-OJOS-MO',img:['real/chica-mostaza-ojos.jpg']},
- {s:'rosa-ojos',p:'ojos',c:'Rosa',hex:'#C8485E',id:'68057169199240',sku:'OPM-GOR-OJOS-RO',img:['real/chica-rosa-ojos-lee.jpg','real/chica-rosa-espalda.jpg']},
- {s:'rojo-tiempo',p:'tiempo',c:'Rojo',hex:'#B5384A',id:'68196833853576',sku:'OPM-GOR-TIEM-RO',img:['pr/rojo-tiempo-1.jpg','real/rojo-tiempo-m1.jpg','pr/rojo-tiempo-2.jpg','real/rojo-tiempo-m2.jpg','pr/rojo-tiempo-3.jpg','real/rojo-tiempo-m3.jpg']},
+ {s:'khaki-ojos',p:'ojos',c:'Khaki',hex:'#A79C84',id:'68196833788040',sku:'OPM-GOR-OJOS-KH',img:['pr/khaki-ojos-1.jpg','pr/khaki-ojos-2.jpg','pr/khaki-ojos-3.jpg','pr/khaki-ojos-b1.jpg','pr/khaki-ojos-s1.jpg','pr/khaki-ojos-s2.jpg']},
+ {s:'grafito-ojos',p:'ojos',c:'Grafito',hex:'#3E3D3A',id:'68196833820808',sku:'OPM-GOR-OJOS-GR',img:['pr/grafito-ojos-1.jpg','pr/grafito-ojos-2.jpg','pr/grafito-ojos-b1.jpg','pr/grafito-ojos-s2.jpg']},
+ {s:'mostaza-ojos',p:'ojos',c:'Mostaza',hex:'#B58A3A',id:'68057169166472',sku:'OPM-GOR-OJOS-MO',img:['r_mostaza_ojos.jpg']},
+ {s:'rosa-ojos',p:'ojos',c:'Rosa',hex:'#C8485E',id:'68057169199240',sku:'OPM-GOR-OJOS-RO',img:['real/chica-rosa-ojos-lee.jpg']},
+ {s:'rojo-tiempo',p:'tiempo',c:'Rojo',hex:'#B5384A',id:'68196833853576',sku:'OPM-GOR-TIEM-RO',img:['pr/rojo-tiempo-1.jpg','pr/rojo-tiempo-2.jpg','pr/rojo-tiempo-3.jpg','pr/rojo-tiempo-b1.jpg','pr/rojo-tiempo-s1.jpg']},
  {s:'pizarra-tiempo',p:'tiempo',c:'Pizarra',hex:'#353A38',id:'68057169363080',sku:'OPM-GOR-TIEM-PI',img:['r_pizarra_tiempo.jpg']},
- {s:'gris-imagino',p:'imagino',c:'Gris',hex:'#5A5A57',id:'68057169395848',sku:'OPM-GOR-IMAG-GR',img:['pr/gris-imagino-1.jpg','real/gris-imagino-m1.jpg','pr/gris-imagino-2.jpg','real/gris-imagino-m2.jpg','pr/gris-imagino-3.jpg','real/gris-imagino-m4.jpg','real/gris-imagino-m3.jpg']}
+ {s:'gris-imagino',p:'imagino',c:'Gris',hex:'#5A5A57',id:'68057169395848',sku:'OPM-GOR-IMAG-GR',img:['pr/gris-imagino-1.jpg','pr/gris-imagino-2.jpg','pr/gris-imagino-3.jpg','pr/gris-imagino-b1.jpg','pr/gris-imagino-b2.jpg','pr/gris-imagino-b3.jpg']}
 ];
 var $=function(id){return document.getElementById(id)};
 var cur=V.filter(function(v){return v.s==='gris-imagino'})[0]||V[0], qs=new URLSearchParams(location.search).get('v');
