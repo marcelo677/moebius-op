@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ECE6DA">
 <link rel="icon" href="../img/mark_bone.png">
-<link rel="preload" as="image" href="../img/pr/mostaza-cafe-1.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
@@ -39,45 +39,64 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
 .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 /* top */
-.top{display:flex;justify-content:space-between;align-items:center;padding-block:16px;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:6;background:var(--bone);display:flex;justify-content:space-between;align-items:center;height:57px;padding:0 max(18px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.nav{display:flex;gap:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
+@media(max-width:640px){.nav a:not(:first-child){display:none}}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.18em;font-size:12px}
 .brand img{width:30px;height:30px;filter:invert(1)}
 .top .lbl a{text-decoration:none}
-/* product */
-.pdp{display:grid;gap:28px;padding-block:22px 56px}
-@media(min-width:900px){.pdp{grid-template-columns:1.1fr .9fr;gap:56px;padding-block:40px 80px}.info{position:sticky;top:24px;align-self:start}body{padding-bottom:0}.bar{display:none!important}}
-.gal .main{position:relative;aspect-ratio:4/5;background:var(--paper);overflow:hidden}
-.gal .main img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.gal .tag{position:absolute;left:12px;top:12px;background:var(--bone);padding:4px 8px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.thumbs button{padding:0;border:1px solid transparent;background:var(--paper);aspect-ratio:4/5;cursor:pointer;overflow:hidden}
-.thumbs button[aria-current=true]{border-color:var(--ink)}
-.thumbs img{width:100%;height:100%;object-fit:cover}
-h1{font-size:30px;line-height:1.15;font-weight:700;margin:10px 0 6px}
-.verse{font-style:italic;font-size:21px;line-height:1.4;margin:18px 0 20px;padding-left:16px;border-left:2px solid var(--ink)}
-.verse small{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;color:var(--dim);margin-top:8px;text-transform:uppercase}
-.price{display:flex;align-items:baseline;gap:12px;font-size:26px;font-weight:700}
-.price span{font-size:12px;font-weight:400;color:var(--mid)}
-.opt{margin-top:24px}
-.opt .lbl{display:flex;justify-content:space-between;margin-bottom:10px}
-.opt .lbl b{color:var(--ink);font-weight:400;letter-spacing:.08em;text-transform:none;font-size:13px}
-.poems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.poems button{text-align:left;padding:12px;border:1px solid var(--line);background:transparent;cursor:pointer;min-height:64px;font-size:13px;line-height:1.35}
-.poems button i{display:block;color:var(--mid);font-size:12px;margin-top:4px}
-.poems button[aria-pressed=true]{border-color:var(--ink);background:var(--paper)}
+/* product — full-bleed gallery + colored buy panel */
+.pdp{display:block}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--paper)}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{position:absolute;right:12px;bottom:12px;background:var(--bone);font-size:10px;letter-spacing:.16em;padding:4px 8px}
+.info{--panel:#C89A4A;--on:#141412;background:var(--panel);color:var(--on);padding:28px max(18px,env(safe-area-inset-left)) 40px;transition:background-color .45s,color .45s}
+@media(min-width:900px){
+ .pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(440px,36vw)}
+ .gal{display:block;overflow:visible}
+ .gal img{aspect-ratio:auto;height:calc(100vh - 57px);min-height:640px}
+ .gal figcaption{display:none}
+ .info{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);overflow-y:auto;padding:48px 48px 56px}
+ body{padding-bottom:0}.bar{display:none!important}
+}
+.info .lbl{color:inherit;opacity:.75}
+h1{font-size:clamp(28px,3vw,40px);line-height:1.08;font-weight:700;margin:10px 0 10px;letter-spacing:-.01em}
+.price{font-size:14px;letter-spacing:.06em}
+.price small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:2px}
+.verse{font-style:italic;font-size:20px;line-height:1.4;margin:22px 0;padding-left:16px;border-left:2px solid currentColor}
+.verse small{display:block;font-style:normal;font-size:10px;letter-spacing:.16em;opacity:.7;margin-top:8px;text-transform:uppercase}
+.box{border:1px solid currentColor;padding:0;margin:0 0 16px}
+.box legend{font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:0 8px;margin-left:10px}
+.poems{display:grid;grid-template-columns:1fr 1fr}
+.poems button{text-align:left;padding:12px 14px;border:0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;cursor:pointer;font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.poems button:nth-child(odd){border-right:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.poems button i{display:block;text-transform:none;letter-spacing:0;font-size:12px;opacity:.75;margin-top:3px}
+.poems button[aria-pressed=true]{background:var(--on);color:var(--panel)}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.crow b{letter-spacing:.06em}
 .sw{display:flex;gap:10px;flex-wrap:wrap}
-.sw button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);cursor:pointer;position:relative;padding:0}
-.sw button[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border:1.5px solid var(--ink);border-radius:50%}
-.cta{display:grid;gap:10px;margin-top:26px}
-.btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:var(--bone);text-decoration:none;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;cursor:pointer;transition:transform .15s,background .15s}
-.btn:hover{background:#000}.btn:active{transform:scale(.98)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--bone)}
-.trust{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--mid)}
-.trust div::before{content:"— ";color:var(--ink)}
-.hoy{margin-top:14px;font-size:13px;padding:10px 12px;background:var(--paper);border-left:2px solid var(--must)}.hoy b{font-weight:700}
-.unico{margin-top:18px;font-size:12px;color:var(--mid)}
-.unico b{color:var(--ink)}
+.sw button{width:34px;height:34px;border-radius:50%;border:1px solid currentColor;cursor:pointer;position:relative;padding:0}
+.sw button[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border:1.5px solid currentColor;border-radius:50%}
+.opts label{display:flex;align-items:center;gap:12px;padding:14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.opts label+label{border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.opts input{accent-color:var(--on);width:16px;height:16px;margin:0}
+.opts span{flex:1}.opts em{font-style:normal}
+.note{font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.5;margin:0 0 18px}
+.cta{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.qty{display:flex;align-items:center;border:1px solid currentColor;min-height:54px}
+.qty button{width:44px;height:52px;border:0;background:transparent;cursor:pointer;font-size:18px}
+.qty output{width:26px;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;border:1px solid #141412;background:#141412;color:#ECE6DA;text-decoration:none;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.wa{margin-top:10px;background:#1F8A4C;border-color:#1F8A4C;color:#fff}
+.acc{margin-top:26px}
+.info details{border-top:1px solid currentColor}
+.info details:last-of-type{border-bottom:1px solid currentColor}
+.info summary{font-size:11px}
+.info details p{color:inherit;opacity:.85;font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* details */
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
@@ -121,55 +140,42 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:12px;color:
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1479907630778506&ev=PageView&noscript=1"/><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1233445822677582&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
-<header class="wrap top">
+<header class="top">
   <a class="brand" href="/"><img src="../img/mark_bone.png" alt="" width="30" height="30">MOEBIUS OP</a>
-  <span class="lbl"><a href="/">← Volver al sitio</a></span>
+  <nav class="nav" aria-label="Sitio"><a href="/">Inicio</a><a href="#versos">Versos</a><a href="#poeta">El poeta</a><a href="#fans">Muro de fans</a></nav>
 </header>
 
 <main>
-<section class="wrap pdp" aria-label="Producto">
-  <div class="gal">
-    <div class="main"><span class="tag" id="tag">1 / 3</span><img id="mainImg" src="../img/pr/mostaza-cafe-1.jpg" alt="Gorra mostaza bordada con el verso «Un café y sus ojos fueron el mismo amor»" width="960" height="1200" fetchpriority="high"></div>
-    <div class="thumbs" id="thumbs"></div>
-  </div>
-
-  <div class="info">
-    <p class="lbl">Colección 01 · Pieza única</p>
+<section class="pdp" aria-label="Producto">
+  <div class="gal" id="gal" aria-label="Fotos de la gorra"></div>
+  <div class="info" id="info">
+    <p class="lbl">Colección 01 · Bordada a mano</p>
     <h1 id="title">Gorra «Un café»</h1>
-    <div class="price">$350 MXN <span>Talla única</span></div>
-    <blockquote class="verse" id="verse">Un café y sus ojos<br>fueron el mismo amor.<small>Verso de O. Planchart</small></blockquote>
-
-    <div class="opt">
-      <p class="lbl">Elige tu verso</p>
-      <div class="poems" id="poems" role="group" aria-label="Verso"></div>
-    </div>
-    <div class="opt">
-      <p class="lbl">Color <b id="colorName">Negro</b></p>
-      <div class="sw" id="sw" role="group" aria-label="Color"></div>
-    </div>
-
+    <p class="price"><span id="priceTxt">$350.00 MXN</span><small>Envío gratis · Talla única</small></p>
+    <blockquote class="verse" id="verse"></blockquote>
+    <fieldset class="box" id="versos"><legend>Verso</legend><div class="poems" id="poems"></div></fieldset>
+    <div class="crow"><span>Color · <b id="colorName"></b></span><div class="sw" id="sw" role="group" aria-label="Color"></div></div>
+    <fieldset class="box opts"><legend>Entrega</legend>
+      <label><input type="radio" name="ent" value="Envío hoy en CDMX" checked><span>Envío hoy en CDMX</span><em>Gratis</em></label>
+      <label><input type="radio" name="ent" value="Recoger en Tabasco 130"><span>Recoger en Tabasco 130, Roma Norte</span><em>Gratis</em></label>
+      <label><input type="radio" name="ent" value="Envío a todo México"><span>Envío a todo México</span><em>Gratis</em></label>
+    </fieldset>
+    <p class="note">Pídela hoy, llega hoy en CDMX. Piezas únicas: cuando se acaban, se acaban.</p>
     <div class="cta" id="cta">
-      <a class="btn" id="buy" href="#" rel="nofollow">Comprar · $350 <span aria-hidden="true">→</span></a>
-      <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <div class="qty"><button type="button" id="qm" aria-label="Disminuir cantidad">−</button><output id="q" aria-live="polite">1</output><button type="button" id="qp" aria-label="Aumentar cantidad">+</button></div>
+      <a class="btn" id="buy" href="#" rel="nofollow">Comprar · $350</a>
     </div>
-    <p class="hoy"><b>Pídela hoy, llega hoy</b> en CDMX · o recógela en Tabasco 130, Roma Norte.</p>
-    <p class="unico">Diseñada en Roma Norte, CDMX. <b>Piezas únicas</b>: cuando se acaban, se acaban.</p>
-
-    <div class="trust">
-      <div>Verso bordado a mano</div><div>$350 todo incluido · envío gratis</div>
-      <div>Recoge gratis en Roma Norte</div><div>Pago seguro con Shopify</div>
-    </div>
-
+    <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
     <div class="acc">
       <details open><summary>Detalles</summary><p>Bordado frontal de 100 × 14 mm, hilo hueso. Logo moebius bordado al reverso. Talla única.</p></details>
-      <details><summary>Envío y entrega</summary><p><b>$350 todo incluido: envío gratis a todo México.</b><br>O <b>recoge gratis</b> en el estudio, Tabasco 130, Roma Norte. Te escribimos por WhatsApp para coordinar.</p></details>
+      <details><summary>Envío y entrega</summary><p>Envío gratis a todo México. En CDMX, pídela hoy y llega hoy. O recógela gratis en Tabasco 130, Roma Norte: te escribimos por WhatsApp para coordinar.</p></details>
       <details><summary>Para regalar</summary><p>¿Es un regalo? Escríbenos por WhatsApp el nombre de quien la recibe y la preparamos para regalo.</p></details>
       <details><summary>¿Por qué «moebius»?</summary><p>La cinta de Moebius tiene una sola cara y ningún borde. Como un buen verso: no sabes dónde empieza ni dónde termina.</p></details>
     </div>
   </div>
 </section>
 
-<section class="story">
+<section class="story" id="poeta">
   <div class="wrap">
     <p class="lbl" style="color:#8C8679">El poeta</p>
     <h2>«Poesía que se lleva puesta.»</h2>
@@ -184,7 +190,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:12px;color:
 </section>
 </main>
 
-<section class="fans" aria-label="Ya la llevan puesta">
+<section class="fans" id="fans" aria-label="Ya la llevan puesta">
   <div class="wrap">
     <p class="lbl" style="color:#8C8679">Muro de fans</p>
     <h2>Ya la llevan puesta.</h2>
@@ -220,7 +226,7 @@ var UTM=(function(){var k=['utm_source','utm_medium','utm_campaign','utm_content
  try{o=JSON.parse(localStorage.getItem('mop_utm')||'{}')}catch(e){}
  if(k.some(function(x){return q.get(x)})){o={};k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});try{localStorage.setItem('mop_utm',JSON.stringify(o))}catch(e){}}
  return o})();
-function cartQS(){var p=new URLSearchParams();p.set('locale','es');Object.keys(UTM).forEach(function(k){if(k!=='fbclid'){p.set(k,UTM[k]);p.set('attributes['+k+']',UTM[k])}});var s=p.toString();return s?'?'+s:''}
+function cartQS(extra){var p=new URLSearchParams();p.set('locale','es');Object.keys(extra||{}).forEach(function(k){p.set('attributes['+k+']',extra[k])});Object.keys(UTM).forEach(function(k){if(k!=='fbclid'){p.set(k,UTM[k]);p.set('attributes['+k+']',UTM[k])}});var s=p.toString();return s?'?'+s:''}
 var POEMS={
  cafe:{name:'Un café',lines:['Un café y sus ojos','fueron el mismo amor.']},
  ojos:{name:'Ojos cerrados',lines:['Miré con los ojos cerrados','para encontrarte.']},
@@ -228,16 +234,16 @@ var POEMS={
  imagino:{name:'Te imagino',lines:['Te imagino,','escribo,','existes…']}
 };
 var V=[
- {s:'mostaza-cafe',p:'cafe',c:'Mostaza',hex:'#A8803F',id:'68057169068168',sku:'OPM-GOR-CAFE-MO',img:['pr/mostaza-cafe-1.jpg','pr/mostaza-cafe-2.jpg','pr/mostaza-cafe-3.jpg','pr/mostaza-cafe-b1.jpg','pr/mostaza-cafe-s1.jpg','pr/mostaza-cafe-s2.jpg']},
- {s:'negro-cafe',p:'cafe',c:'Negro',hex:'#151514',id:'68057169133704',sku:'OPM-GOR-CAFE-NE',img:['pr/negro-cafe-b1.jpg','pr/negro-cafe-b2.jpg','pr/negro-cafe-s3.jpg']},
- {s:'grafito-cafe',p:'cafe',c:'Grafito',hex:'#454542',id:'68057169100936',sku:'OPM-GOR-CAFE-GR',img:['r_grafito_cafe.jpg']},
- {s:'khaki-ojos',p:'ojos',c:'Khaki',hex:'#A79C84',id:'68196833788040',sku:'OPM-GOR-OJOS-KH',img:['pr/khaki-ojos-1.jpg','pr/khaki-ojos-2.jpg','pr/khaki-ojos-3.jpg','pr/khaki-ojos-b1.jpg','pr/khaki-ojos-s1.jpg','pr/khaki-ojos-s2.jpg']},
- {s:'grafito-ojos',p:'ojos',c:'Grafito',hex:'#3E3D3A',id:'68196833820808',sku:'OPM-GOR-OJOS-GR',img:['pr/grafito-ojos-1.jpg','pr/grafito-ojos-2.jpg','pr/grafito-ojos-b1.jpg','pr/grafito-ojos-s2.jpg']},
- {s:'mostaza-ojos',p:'ojos',c:'Mostaza',hex:'#B58A3A',id:'68057169166472',sku:'OPM-GOR-OJOS-MO',img:['r_mostaza_ojos.jpg']},
- {s:'rosa-ojos',p:'ojos',c:'Rosa',hex:'#C8485E',id:'68057169199240',sku:'OPM-GOR-OJOS-RO',img:['real/chica-rosa-ojos-lee.jpg']},
- {s:'rojo-tiempo',p:'tiempo',c:'Rojo',hex:'#B5384A',id:'68196833853576',sku:'OPM-GOR-TIEM-RO',img:['pr/rojo-tiempo-1.jpg','pr/rojo-tiempo-2.jpg','pr/rojo-tiempo-3.jpg','pr/rojo-tiempo-b1.jpg','pr/rojo-tiempo-s1.jpg']},
- {s:'pizarra-tiempo',p:'tiempo',c:'Pizarra',hex:'#353A38',id:'68057169363080',sku:'OPM-GOR-TIEM-PI',img:['r_pizarra_tiempo.jpg']},
- {s:'gris-imagino',p:'imagino',c:'Gris',hex:'#5A5A57',id:'68057169395848',sku:'OPM-GOR-IMAG-GR',img:['pr/gris-imagino-1.jpg','pr/gris-imagino-2.jpg','pr/gris-imagino-3.jpg','pr/gris-imagino-b1.jpg','pr/gris-imagino-b2.jpg','pr/gris-imagino-b3.jpg']}
+ {s:'mostaza-cafe',p:'cafe',c:'Mostaza',hex:'#A8803F',pan:'#C89A4A',id:'68057169068168',sku:'OPM-GOR-CAFE-MO',img:['pr/mostaza-cafe-1.jpg','pr/mostaza-cafe-2.jpg','pr/mostaza-cafe-3.jpg','pr/mostaza-cafe-b1.jpg','pr/mostaza-cafe-s1.jpg','pr/mostaza-cafe-s2.jpg']},
+ {s:'negro-cafe',pan:'#1A1A18',p:'cafe',c:'Negro',hex:'#151514',id:'68057169133704',sku:'OPM-GOR-CAFE-NE',img:['pr/negro-cafe-b1.jpg','pr/negro-cafe-b2.jpg','pr/negro-cafe-s3.jpg']},
+ {s:'grafito-cafe',pan:'#4A4946',p:'cafe',c:'Grafito',hex:'#454542',id:'68057169100936',sku:'OPM-GOR-CAFE-GR',img:['r_grafito_cafe.jpg']},
+ {s:'khaki-ojos',pan:'#BFB49B',p:'ojos',c:'Khaki',hex:'#A79C84',id:'68196833788040',sku:'OPM-GOR-OJOS-KH',img:['pr/khaki-ojos-1.jpg','pr/khaki-ojos-2.jpg','pr/khaki-ojos-3.jpg','pr/khaki-ojos-b1.jpg','pr/khaki-ojos-s1.jpg','pr/khaki-ojos-s2.jpg']},
+ {s:'grafito-ojos',pan:'#4A4946',p:'ojos',c:'Grafito',hex:'#3E3D3A',id:'68196833820808',sku:'OPM-GOR-OJOS-GR',img:['pr/grafito-ojos-1.jpg','pr/grafito-ojos-2.jpg','pr/grafito-ojos-b1.jpg','pr/grafito-ojos-s2.jpg']},
+ {s:'mostaza-ojos',pan:'#C89A4A',p:'ojos',c:'Mostaza',hex:'#B58A3A',id:'68057169166472',sku:'OPM-GOR-OJOS-MO',img:['r_mostaza_ojos.jpg']},
+ {s:'rosa-ojos',pan:'#DB8494',p:'ojos',c:'Rosa',hex:'#C8485E',id:'68057169199240',sku:'OPM-GOR-OJOS-RO',img:['real/chica-rosa-ojos-lee.jpg']},
+ {s:'rojo-tiempo',pan:'#D9716C',p:'tiempo',c:'Rojo',hex:'#B5384A',id:'68196833853576',sku:'OPM-GOR-TIEM-RO',img:['pr/rojo-tiempo-1.jpg','pr/rojo-tiempo-2.jpg','pr/rojo-tiempo-3.jpg','pr/rojo-tiempo-b1.jpg','pr/rojo-tiempo-s1.jpg']},
+ {s:'pizarra-tiempo',pan:'#3B413F',p:'tiempo',c:'Pizarra',hex:'#353A38',id:'68057169363080',sku:'OPM-GOR-TIEM-PI',img:['r_pizarra_tiempo.jpg']},
+ {s:'gris-imagino',pan:'#66665F',p:'imagino',c:'Gris',hex:'#5A5A57',id:'68057169395848',sku:'OPM-GOR-IMAG-GR',img:['pr/gris-imagino-1.jpg','pr/gris-imagino-2.jpg','pr/gris-imagino-3.jpg','pr/gris-imagino-b1.jpg','pr/gris-imagino-b2.jpg','pr/gris-imagino-b3.jpg']}
 ];
 var $=function(id){return document.getElementById(id)};
 var cur=V.filter(function(v){return v.s==='gris-imagino'})[0]||V[0], qs=new URLSearchParams(location.search).get('v');
@@ -245,18 +251,19 @@ V.forEach(function(v){if(v.s===qs)cur=v});
 function item(v){return {item_id:v.sku,item_name:'Gorra «'+POEMS[v.p].name+'»',item_brand:'moebius OP',item_variant:v.c,price:350,quantity:1}}
 function ga(ev,v,extra){if(window.gtag)gtag('event',ev,Object.assign({currency:'MXN',value:350,items:[item(v)]},extra||{}));if(window.fbq){var M={view_item:'ViewContent',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',generate_lead:'Contact'};if(M[ev])fbq('track',M[ev],{content_ids:[String(v.id)],content_type:'product',content_name:'Gorra '+v.c,value:350,currency:'MXN'})}}
 function wa(v){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent('Hola Orlando, quiero la gorra «'+POEMS[v.p].name+'» en color '+v.c.toLowerCase()+' ($350 MXN).')}
-function setImg(src,alt,i){var m=$('mainImg');m.style.opacity=.3;var n=new Image();n.onload=function(){m.src=src;m.alt=alt;m.style.opacity=1};n.src=src;$('tag').textContent=(i+1)+' / '+cur.img.length}
+var QTY=1;function dark(h){var r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),b=parseInt(h.substr(5,2),16);return (r*299+g*587+b*114)/1000<128}
+function ent(){var e=document.querySelector('input[name=ent]:checked');return e?e.value:''}
+function links(){var url=SHOP+cur.id+':'+QTY+cartQS({Entrega:ent()});$('buy').href=url;$('buy2').href=url;$('buy').textContent='Comprar · $'+(350*QTY).toLocaleString('es-MX');$('priceTxt').textContent='$'+(350*QTY).toLocaleString('es-MX')+'.00 MXN';$('q').textContent=QTY}
 function render(push){
  var P=POEMS[cur.p], alt='Gorra '+cur.c.toLowerCase()+' bordada con el verso «'+P.lines.join(' ')+'»';
  $('title').textContent='Gorra «'+P.name+'»';
  $('verse').innerHTML=P.lines.join('<br>')+'<small>Verso de O. Planchart</small>';
  $('colorName').textContent=cur.c;
- setImg('../img/'+cur.img[0],alt,0);
- $('thumbs').innerHTML=cur.img.map(function(f,i){return '<button type="button" aria-label="Ver foto '+(i+1)+'" aria-current="'+(i===0)+'" data-i="'+i+'"><img src="../img/'+f+'" alt="" loading="lazy" width="240" height="300"></button>'}).join('');
+ var inf=$('info');inf.style.setProperty('--panel',cur.pan);inf.style.setProperty('--on',dark(cur.pan)?'#ECE6DA':'#141412');
+ $('gal').innerHTML=cur.img.map(function(f,i){return '<figure><img src="../img/'+f+'" alt="'+(i===0?alt:'')+'" width="960" height="1200"'+(i===0?' fetchpriority="high"':' loading="lazy"')+'><figcaption>'+(i+1)+' / '+cur.img.length+'</figcaption></figure>'}).join('');$('gal').scrollLeft=0;
  $('poems').innerHTML=Object.keys(POEMS).map(function(k){return '<button type="button" data-p="'+k+'" aria-pressed="'+(k===cur.p)+'">«'+POEMS[k].name+'»<i>'+POEMS[k].lines[0]+'</i></button>'}).join('');
  $('sw').innerHTML=V.filter(function(v){return v.p===cur.p}).map(function(v){return '<button type="button" data-s="'+v.s+'" aria-label="'+v.c+'" aria-pressed="'+(v===cur)+'" style="background:'+v.hex+'"></button>'}).join('');
- var url=SHOP+cur.id+':1'+cartQS();
- $('buy').href=url;$('buy2').href=url;$('wa').href=wa(cur);
+ links();$('wa').href=wa(cur);
  $('barName').textContent='«'+P.name+'» · '+cur.c;
  $('more').innerHTML=V.filter(function(v){return v.p!==cur.p}).slice(0,4).map(function(v){return '<button class="card" type="button" data-s="'+v.s+'"><img src="../img/'+v.img[0]+'" alt="Gorra '+v.c.toLowerCase()+' «'+POEMS[v.p].name+'»" loading="lazy" width="960" height="1200"><p>«'+POEMS[v.p].name+'» · '+v.c+'</p><i>$350 MXN</i></button>'}).join('');
  if(push)history.replaceState(null,'','?v='+cur.s);
@@ -267,10 +274,11 @@ document.addEventListener('click',function(e){
  var t=e.target.closest('button,a');if(!t)return;
  if(t.dataset.p){var f=V.filter(function(v){return v.p===t.dataset.p})[0];pick(f.s,'verso')}
  else if(t.dataset.s){pick(t.dataset.s,t.classList.contains('card')?'otros_versos':'color');if(t.classList.contains('card'))window.scrollTo({top:0,behavior:'smooth'})}
- else if(t.dataset.i){var i=+t.dataset.i;setImg('../img/'+cur.img[i],$('mainImg').alt,i);[].forEach.call($('thumbs').children,function(b,k){b.setAttribute('aria-current',k===i)})}
+ else if(t.id==='qm'||t.id==='qp'){QTY=Math.max(1,Math.min(5,QTY+(t.id==='qp'?1:-1)));links()}
  else if(t.id==='buy'||t.id==='buy2'){ga('add_to_cart',cur);ga('begin_checkout',cur)}
  else if(t.id==='wa'){ga('generate_lead',cur,{method:'whatsapp'})}
 });
+document.addEventListener('change',function(e){if(e.target.name==='ent')links()});
 render(false);ga('view_item',cur);
 var bar=$('bar');new IntersectionObserver(function(es){var on=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',!on);$('buy2').tabIndex=on?0:-1}).observe($('cta'));
 })();
